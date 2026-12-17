@@ -1,0 +1,1917 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>মার্কশিট, GPA ও মেধাক্রম সিস্টেম</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            margin: 0;
+            padding: 16px;
+        }
+        .container {
+            background-color: #ffffff;
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 450px;
+            margin-top: 12px;
+        }
+        .wide-container { max-width: 860px; }
+        .final-container { max-width: 100%; }
+        h2, h3 {
+            text-align: center;
+            color: #1c1e21;
+            margin-top: 0;
+            margin-bottom: 16px;
+        }
+        .row { display: flex; gap: 10px; }
+        .row .input-group { flex: 1; }
+        .input-group { margin-bottom: 13px; }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #4b4f56;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .radio-group { display: flex; gap: 12px; margin-top: 6px; }
+        .radio-option {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #f8f9fa;
+            border: 1px solid #ced4da;
+            padding: 10px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        .radio-option input[type="radio"] { width: auto; margin: 0; cursor: pointer; }
+        .password-wrapper { position: relative; display: flex; align-items: center; }
+        input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #dddfe2;
+            border-radius: 8px;
+            font-size: 14px;
+            background-color: #fff;
+        }
+        .password-wrapper input { padding-right: 52px; }
+        input:focus { outline: none; border-color: #1877f2; }
+        .toggle-pass {
+            position: absolute;
+            right: 10px;
+            font-size: 12px;
+            color: #1877f2;
+            font-weight: bold;
+            cursor: pointer;
+            user-select: none;
+        }
+        button {
+            width: 100%;
+            padding: 11px 14px;
+            background-color: #1877f2;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+        button:hover { background-color: #166fe5; }
+        button:disabled { opacity: 0.65; cursor: not-allowed; }
+        .success-btn { background-color: #198754; }
+        .success-btn:hover { background-color: #157347; }
+        .merit-btn { background-color: #6f42c1; }
+        .merit-btn:hover { background-color: #59329f; }
+        .csv-btn { background-color: #0f766e; }
+        .csv-btn:hover { background-color: #115e59; }
+        .reset-btn { background-color: #d97706; }
+        .reset-btn:hover { background-color: #b45309; }
+        .secondary-btn { background-color: #6c757d; }
+        .secondary-btn:hover { background-color: #5a6268; }
+        .logout-btn { background-color: #e41e3f; }
+        .logout-btn:hover { background-color: #c81935; }
+        .print-row-btn {
+            width: auto;
+            margin-top: 0;
+            padding: 4px 8px;
+            font-size: 11px;
+            background-color: #0ea5e9;
+            border-radius: 5px;
+            margin-left: 4px;
+        }
+        .print-row-btn:hover { background-color: #0284c7; }
+        .toggle-text {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 14px;
+            color: #4b4f56;
+        }
+        .toggle-text a {
+            color: #1877f2;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .message {
+            text-align: center;
+            margin-top: 10px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .error { color: #e41e3f; }
+        .success { color: #198754; }
+        .hidden { display: none; }
+        .otp-banner {
+            background-color: #e7f3ff;
+            border: 1px solid #1877f2;
+            color: #1c1e21;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 13px;
+            text-align: center;
+            margin-bottom: 14px;
+        }
+        .user-info {
+            background-color: #f8f9fa;
+            padding: 11px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 14px;
+            color: #333;
+            text-align: center;
+        }
+        .top-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            background-color: #e7f3ff;
+            padding: 12px 16px;
+            border-radius: 10px;
+            margin-bottom: 14px;
+        }
+        .badge-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+        .subject-badge { font-size: 15px; font-weight: bold; color: #1877f2; }
+        .term-pill {
+            background-color: #1877f2;
+            color: #fff;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+        .autosave-pill {
+            background-color: #dcfce7;
+            color: #166534;
+            border: 1px solid #86efac;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 11.5px;
+            font-weight: 700;
+        }
+        .sync-pill {
+            background-color: #e0f2fe;
+            color: #075985;
+            border: 1px solid #7dd3fc;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 11.5px;
+            font-weight: 700;
+        }
+        .search-box-wrap { display: flex; align-items: center; gap: 6px; }
+        .search-input {
+            width: 210px;
+            padding: 7px 11px;
+            font-size: 13px;
+            border: 1px solid #86b7fe;
+            border-radius: 8px;
+        }
+        .action-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+        .action-row button { width: auto; margin-top: 0; padding: 8px 13px; font-size: 13px; }
+        .table-wrapper {
+            max-height: 480px;
+            overflow: auto;
+            border: 1px solid #cfd4da;
+            border-radius: 8px;
+        }
+        .subject-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+            font-size: 14px;
+        }
+        .subject-table thead th {
+            position: sticky;
+            top: 0;
+            background-color: #1877f2;
+            color: white;
+            padding: 9px 8px;
+            z-index: 2;
+        }
+        .subject-table td { padding: 7px 8px; border-bottom: 1px solid #e4e6eb; }
+        .roll-input, .mark-input {
+            width: 88px;
+            padding: 6px 8px;
+            text-align: center;
+            border: 1px solid #ccd0d5;
+            border-radius: 6px;
+            font-size: 13px;
+        }
+        .total-pill {
+            font-weight: bold;
+            color: #1c1e21;
+            background-color: #eef1f5;
+            padding: 6px 10px;
+            border-radius: 6px;
+            display: inline-block;
+            min-width: 56px;
+        }
+        .submit-footer { margin-top: 14px; display: flex; justify-content: flex-end; }
+        .submit-footer button { width: auto; min-width: 150px; }
+
+        /* ফাইনাল রেজাল্ট টেবিল ও Sticky Columns */
+        .final-table-wrap {
+            max-height: 620px;
+            overflow: auto;
+            border: 1px solid #b8c2cc;
+            border-radius: 8px;
+            background: #fff;
+            position: relative;
+        }
+        .final-table {
+            border-collapse: separate;
+            border-spacing: 0;
+            width: max-content;
+            min-width: 100%;
+            font-size: 12px;
+            text-align: center;
+        }
+        .final-table th, .final-table td {
+            border-right: 1px solid #cbd2d9;
+            border-bottom: 1px solid #cbd2d9;
+            padding: 5px 6px;
+            white-space: nowrap;
+        }
+        .final-table thead tr:nth-child(1) th {
+            position: sticky;
+            top: 0;
+            z-index: 4;
+            background-color: #1e293b;
+            color: #fff;
+            font-size: 13px;
+            border-top: 1px solid #cbd2d9;
+        }
+        .final-table thead tr:nth-child(2) th {
+            position: sticky;
+            top: 30px;
+            z-index: 3;
+            background-color: #1877f2;
+            color: #fff;
+        }
+        .final-table thead tr:nth-child(3) th {
+            position: sticky;
+            top: 57px;
+            z-index: 3;
+            background-color: #e9ecef;
+            color: #1c1e21;
+            font-size: 11px;
+        }
+        /* বাম পাশের Roll no ও Name কলাম ফিক্সড (Sticky) */
+        .sticky-col-roll {
+            position: sticky;
+            left: 0;
+            width: 58px;
+            min-width: 58px;
+            max-width: 58px;
+            background-color: #f8fafc;
+            z-index: 2;
+            border-left: 1px solid #cbd2d9;
+        }
+        .sticky-col-name {
+            position: sticky;
+            left: 58px;
+            min-width: 215px;
+            background-color: #ffffff;
+            z-index: 2;
+            box-shadow: 2px 0 5px rgba(0,0,0,0.08);
+            text-align: left;
+        }
+        .final-table thead th.sticky-col-roll,
+        .final-table thead th.sticky-col-name {
+            z-index: 10 !important;
+            background-color: #0f172a !important;
+            color: #fff !important;
+            text-align: center;
+        }
+
+        .th-mid { background-color: #0d6efd !important; }
+        .th-final { background-color: #198754 !important; }
+        .th-avg { background-color: #6f42c1 !important; }
+        .th-summary { background-color: #b45309 !important; }
+        .final-name-input {
+            width: 128px;
+            padding: 4px 6px;
+            font-size: 12px;
+            border: 1px solid #86b7fe;
+            border-radius: 4px;
+            background-color: #fff;
+        }
+        .name-cell-flex {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4px;
+        }
+        .readonly-val { display: inline-block; min-width: 36px; padding: 2px 4px; color: #1c1e21; }
+        .avg-val-cell { font-weight: 700; background-color: #f3f0ff; color: #4c2a85; }
+        .grade-cell { font-weight: 700; background-color: #ede9fe; color: #5b21b6; min-width: 34px; }
+        .total-sub-cell { font-weight: 700; background-color: #f8f9fa; }
+        .group-sum-cell { font-weight: 800; background-color: #e0f2fe; color: #075985; }
+        .group-avg-sum-cell { font-weight: 800; background-color: #ddd6fe; color: #3b0764; }
+        .grand-total-cell { font-weight: 800; background-color: #fef3c7; color: #92400e; }
+        .merit-cell { font-weight: 800; background-color: #dcfce7; color: #166534; }
+        .no-match-row td {
+            padding: 18px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #6c757d;
+            background-color: #f8f9fa;
+        }
+
+        /* Modal Backdrop */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+            padding: 16px;
+        }
+        .modal-backdrop.active { display: flex; }
+        .modal-box {
+            background: #fff;
+            padding: 24px;
+            border-radius: 12px;
+            max-width: 390px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+        }
+        .modal-actions { display: flex; gap: 10px; margin-top: 18px; }
+        .modal-actions button { flex: 1; margin-top: 0; }
+
+        /* Individual Marksheet Modal */
+        .marksheet-modal-box {
+            background: #fff;
+            padding: 24px;
+            border-radius: 12px;
+            max-width: 780px;
+            width: 100%;
+            max-height: 92vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+        }
+        .ms-paper {
+            border: 2px solid #1e293b;
+            padding: 20px;
+            border-radius: 8px;
+            background: #fff;
+        }
+        .ms-header {
+            text-align: center;
+            border-bottom: 2px solid #1e293b;
+            padding-bottom: 10px;
+            margin-bottom: 14px;
+        }
+        .ms-header h2 { margin: 0 0 4px; color: #0f172a; }
+        .ms-header p { margin: 0; font-size: 13px; color: #475569; }
+        .ms-info-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 10px;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 10px 14px;
+            margin-bottom: 14px;
+            font-size: 14px;
+        }
+        .ms-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12.5px;
+            text-align: center;
+            margin-bottom: 14px;
+        }
+        .ms-table th, .ms-table td {
+            border: 1px solid #94a3b8;
+            padding: 6px 8px;
+        }
+        .ms-table th {
+            background-color: #e2e8f0;
+            color: #0f172a;
+        }
+        .ms-table td.ms-sub-name {
+            text-align: left;
+            font-weight: 600;
+        }
+        .ms-summary-row {
+            background-color: #f1f5f9;
+            font-weight: 700;
+        }
+        .ms-footer-box {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 24px;
+        }
+        .ms-sign-row {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            font-size: 12px;
+            color: #334155;
+        }
+        .ms-sign-line {
+            border-top: 1px solid #334155;
+            padding-top: 4px;
+            width: 140px;
+            text-align: center;
+        }
+
+        /* Print Media Style: শুধুমাত্র শিক্ষার্থীর মার্কশিট প্রিন্ট হবে */
+        @media print {
+            body * { visibility: hidden !important; }
+            #student-marksheet-modal,
+            #student-marksheet-modal * { visibility: visible !important; }
+            #student-marksheet-modal {
+                position: absolute !important;
+                inset: 0 !important;
+                background: #fff !important;
+                padding: 0 !important;
+                display: block !important;
+            }
+            .marksheet-modal-box {
+                box-shadow: none !important;
+                max-width: 100% !important;
+                max-height: none !important;
+                overflow: visible !important;
+                padding: 0 !important;
+            }
+            .no-print { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+<div id="main-card" class="container">
+    <!-- ১. লগইন ও সাইন আপ -->
+    <div id="auth-box">
+        <h2 id="form-title">লগইন করুন</h2>
+
+        <div id="signup-fields" class="hidden">
+            <div class="row">
+                <div class="input-group">
+                    <label for="first-name">First Name</label>
+                    <input type="text" id="first-name" placeholder="যেমন: Rahim">
+                </div>
+                <div class="input-group">
+                    <label for="last-name">Last Name</label>
+                    <input type="text" id="last-name" placeholder="যেমন: Ahmed">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="mobile">Mobile Number</label>
+                <input type="tel" id="mobile" placeholder="017XXXXXXXX">
+            </div>
+
+            <div class="input-group">
+                <label for="confirm-mobile">Confirm Mobile Number</label>
+                <input type="tel" id="confirm-mobile" placeholder="আবার মোবাইল নম্বর দিন">
+            </div>
+        </div>
+
+        <div class="input-group">
+            <label for="email">Mail Address</label>
+            <input type="email" id="email" placeholder="example@mail.com">
+        </div>
+
+        <div class="input-group">
+            <label for="password">Password</label>
+            <div class="password-wrapper">
+                <input type="password" id="password" placeholder="পাসওয়ার্ড দিন">
+                <span class="toggle-pass" onclick="togglePassword('password', this)">Show</span>
+            </div>
+        </div>
+
+        <div id="confirm-pass-group" class="input-group hidden">
+            <label for="confirm-password">Confirm Password</label>
+            <div class="password-wrapper">
+                <input type="password" id="confirm-password" placeholder="আবার পাসওয়ার্ড দিন">
+                <span class="toggle-pass" onclick="togglePassword('confirm-password', this)">Show</span>
+            </div>
+        </div>
+
+        <button id="submit-btn" onclick="handleAuth()">লগইন</button>
+        <div id="msg" class="message"></div>
+
+        <div class="toggle-text">
+            <span id="toggle-prompt">একাউন্ট খোলা নেই?</span>
+            <a id="toggle-link" onclick="toggleMode()">সাইন আপ করুন</a>
+        </div>
+    </div>
+
+    <!-- ২. ভেরিফিকেশন কোড স্ক্রিন -->
+    <div id="otp-box" class="hidden">
+        <h2>মোবাইল ভেরিফিকেশন</h2>
+        <div id="demo-otp-display" class="otp-banner"></div>
+
+        <div class="input-group">
+            <label for="otp-input">ভেরিফিকেশন কোড (৪ সংখ্যা)</label>
+            <input type="text" id="otp-input" maxlength="4" placeholder="কোডটি লিখুন">
+        </div>
+
+        <button id="verify-otp-btn" onclick="verifyOTP()">ভেরিফাই করুন</button>
+        <button class="secondary-btn" onclick="cancelOTP()">ফিরে যান</button>
+        <div id="otp-msg" class="message"></div>
+    </div>
+
+    <!-- ৩. ড্যাশবোর্ড -->
+    <div id="dashboard" class="hidden">
+        <h2>স্বাগতম! 🎉</h2>
+        <div id="welcome-user" class="user-info"></div>
+
+        <div class="input-group">
+            <label for="subject-input">Your subject</label>
+            <input type="text" id="subject-input" list="subject-suggestions" placeholder="যেমন: Bangla 1st, English 1st, Math, ICT">
+            <datalist id="subject-suggestions">
+                <option value="Bangla 1st">
+                <option value="Bangla 2nd">
+                <option value="English 1st">
+                <option value="English 2nd">
+                <option value="Math">
+                <option value="Science">
+                <option value="Social Science">
+                <option value="Religion">
+                <option value="ICT">
+            </datalist>
+        </div>
+
+        <div class="input-group">
+            <label>Term নির্বাচন করুন (বাধ্যতামূলক)</label>
+            <div class="radio-group">
+                <label class="radio-option">
+                    <input type="radio" name="selectedTerm" value="mid">
+                    <span>Mid Term</span>
+                </label>
+                <label class="radio-option">
+                    <input type="radio" name="selectedTerm" value="final">
+                    <span>Final Term</span>
+                </label>
+            </div>
+        </div>
+
+        <button onclick="goToMarksSheet()">পরবর্তী পেজে যান</button>
+        <button class="secondary-btn" onclick="openFinalTable('dashboard')">Final Result দেখুন</button>
+        <button class="logout-btn" onclick="logout()">লগ আউট</button>
+        <div id="dash-msg" class="message"></div>
+    </div>
+
+    <!-- ৪. ১০০ সারির সাবজেক্ট নম্বর এন্ট্রি -->
+    <div id="subject-interface" class="hidden">
+        <div class="top-bar">
+            <div class="badge-group">
+                <span class="subject-badge" id="active-subject-title">Your Subject: -</span>
+                <span class="term-pill" id="active-term-badge">Term: -</span>
+                <span class="autosave-pill">Auto-Save ON</span>
+                <span class="sync-pill" id="sheet-status-subject">Sheet: Ready</span>
+            </div>
+            <div class="action-row">
+                <button class="secondary-btn" onclick="backToDashboard()">Subject / Term বদলান</button>
+                <button class="success-btn" onclick="openFinalTable('subject-interface')">Final Result</button>
+                <button class="logout-btn" onclick="logout()">লগ আউট</button>
+            </div>
+        </div>
+
+        <div class="table-wrapper">
+            <table class="subject-table">
+                <thead>
+                    <tr>
+                        <th>Roll no</th>
+                        <th>Creative</th>
+                        <th>MCQ</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody id="subject-tbody"></tbody>
+            </table>
+        </div>
+
+        <div class="submit-footer">
+            <button class="success-btn" onclick="openConfirmModal()">Submit</button>
+        </div>
+        <div id="subject-msg" class="message"></div>
+    </div>
+
+    <!-- ৫. ১০০ সারির ফাইনাল রেজাল্ট টেবিল -->
+    <div id="final-interface" class="hidden">
+        <div class="top-bar">
+            <div class="badge-group">
+                <span class="subject-badge">Final Result Sheet (Roll ও Name স্থির থাকবে)</span>
+                <span class="autosave-pill">Auto-Saved</span>
+                <span class="sync-pill" id="sheet-status-final">Sheet: Ready</span>
+            </div>
+            <div class="action-row">
+                <div class="search-box-wrap">
+                    <input type="text" id="final-search-input" class="search-input" placeholder="Roll no বা Name দিয়ে খুঁজুন..." oninput="filterFinalTable()">
+                </div>
+                <button class="merit-btn" id="sort-toggle-btn" onclick="toggleSortByMerit()">মেধাক্রম অনুযায়ী সাজান</button>
+                <button class="csv-btn" onclick="downloadFinalCSV()">CSV ডাউনলোড</button>
+                <button class="reset-btn" onclick="openResetModal()">Reset Result</button>
+                <button class="secondary-btn" onclick="backFromFinal()">আগের পেজে ফিরুন</button>
+                <button class="logout-btn" onclick="logout()">লগ আউট</button>
+            </div>
+        </div>
+
+        <div class="final-table-wrap">
+            <table class="final-table" id="final-result-table">
+                <thead id="final-thead"></thead>
+                <tbody id="final-tbody"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Submit Confirmation Modal -->
+<div id="confirm-modal" class="modal-backdrop">
+    <div class="modal-box">
+        <h3>Are you sure?</h3>
+        <p id="confirm-details" style="font-size: 14px; color: #4b4f56; margin: 10px 0;"></p>
+        <div class="modal-actions">
+            <button class="success-btn" onclick="confirmSubmitToFinal()">হ্যাঁ, Submit করুন</button>
+            <button class="secondary-btn" onclick="closeConfirmModal()">বাতিল</button>
+        </div>
+    </div>
+</div>
+
+<!-- Reset Confirmation Modal -->
+<div id="reset-modal" class="modal-backdrop">
+    <div class="modal-box">
+        <h3>সব ডেটা মুছে ফেলবেন?</h3>
+        <p style="font-size: 14px; color: #4b4f56; margin: 10px 0;">
+            ব্রাউজার এবং যুক্ত করা Google Sheet থেকে ১০০ শিক্ষার্থীর সব <strong>Name</strong> ও <strong>নম্বর</strong> মুছে যাবে। আপনি কি নতুন করে শুরু করতে চান?
+        </p>
+        <div class="modal-actions">
+            <button class="logout-btn" onclick="confirmResetFinalData()">হ্যাঁ, Reset করুন</button>
+            <button class="secondary-btn" onclick="closeResetModal()">বাতিল</button>
+        </div>
+    </div>
+</div>
+
+<!-- Individual Student Marksheet Modal -->
+<div id="student-marksheet-modal" class="modal-backdrop">
+    <div class="marksheet-modal-box">
+        <div id="student-marksheet-content"></div>
+        <div class="modal-actions no-print" style="margin-top: 16px;">
+            <button class="success-btn" onclick="printStudentMarksheet()">প্রিন্ট / PDF সেভ করুন</button>
+            <button class="secondary-btn" onclick="closeStudentMarksheet()">বন্ধ করুন</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    var SHEET_API_URL = 'https://script.google.com/macros/s/AKfycbxt4JYjsBINZAo8TDusUyBNytwnRzfZ9Ur5wiHI9axtficSht6GNmdg7QWncqcQLs81bQ/exec';
+
+    var SUBJECTS = [
+        { key: 'bangla1', label: 'Bangla 1st', type: 'cmt' },
+        { key: 'bangla2', label: 'Bangla 2nd', type: 'cmt' },
+        { key: 'eng1', label: 'English 1st', type: 't' },
+        { key: 'eng2', label: 'English 2nd', type: 't' },
+        { key: 'math', label: 'Math', type: 'cmt' },
+        { key: 'science', label: 'Science', type: 'cmt' },
+        { key: 'ss', label: 'Social Science', type: 'cmt' },
+        { key: 'religion', label: 'Religion', type: 'cmt' },
+        { key: 'ict', label: 'ICT', type: 'cmpt' }
+    ];
+
+    var TERMS = [
+        { key: 'mid', label: 'Mid Term', cls: 'th-mid' },
+        { key: 'final', label: 'Final Term', cls: 'th-final' },
+        { key: 'avg', label: 'Average', cls: 'th-avg' }
+    ];
+
+    var TOTAL_ROWS = 100;
+    var STORAGE_KEY_FINAL = 'marksheet_final_data_v2';
+    var STORAGE_KEY_USERS = 'app_users';
+
+    var isLoginMode = true;
+    var generatedOTP = '';
+    var pendingUser = null;
+    var currentUser = null;
+    var currentSubjectName = '';
+    var currentTermKey = '';
+    var previousScreen = 'dashboard';
+    var isSortedByMerit = false;
+    var sheetSyncTimer = null;
+
+    function createEmptyFinalData() {
+        var arr = [];
+        for (var i = 0; i < TOTAL_ROWS; i++) {
+            arr.push({ rollNo: i + 1, name: '', mid: {}, final: {} });
+        }
+        return arr;
+    }
+
+    var finalData = createEmptyFinalData();
+
+    function normalizeFinalArray(parsed) {
+        if (!Array.isArray(parsed) || parsed.length !== TOTAL_ROWS) return null;
+        return parsed.map(function (item, idx) {
+            return {
+                rollNo: (typeof item.rollNo === 'number' && !isNaN(item.rollNo)) ? item.rollNo : (idx + 1),
+                name: (typeof item.name === 'string') ? item.name : '',
+                mid: (item.mid && typeof item.mid === 'object') ? item.mid : {},
+                final: (item.final && typeof item.final === 'object') ? item.final : {}
+            };
+        });
+    }
+
+    function isSheetConfigured() {
+        return typeof SHEET_API_URL === 'string' &&
+            SHEET_API_URL.indexOf('https://script.google.com/macros/s/') === 0;
+    }
+
+    function getLocalUsers() {
+        try {
+            return JSON.parse(localStorage.getItem(STORAGE_KEY_USERS)) || {};
+        } catch (e) {
+            return {};
+        }
+    }
+
+    function cacheUserLocally(userObj) {
+        if (!userObj || !userObj.email) return;
+        try {
+            var users = getLocalUsers();
+            users[userObj.email] = userObj;
+            localStorage.setItem(STORAGE_KEY_USERS, JSON.stringify(users));
+        } catch (e) {}
+    }
+
+    function setSheetStatusText(text) {
+        ['sheet-status-subject', 'sheet-status-final'].forEach(function (id) {
+            var el = document.getElementById(id);
+            if (el) el.innerText = text;
+        });
+    }
+
+    function loadFinalData() {
+        try {
+            var raw = localStorage.getItem(STORAGE_KEY_FINAL);
+            if (!raw) return;
+            var normalized = normalizeFinalArray(JSON.parse(raw));
+            if (normalized) finalData = normalized;
+        } catch (err) {
+            console.error('Load error:', err);
+        }
+    }
+
+    function scheduleSheetSync() {
+        if (!isSheetConfigured() || !currentUser || !currentUser.email) return;
+        setSheetStatusText('Sheet: Saving...');
+        if (sheetSyncTimer) clearTimeout(sheetSyncTimer);
+        sheetSyncTimer = setTimeout(function () {
+            pushFinalDataToSheet();
+        }, 450);
+    }
+
+    function pushFinalDataToSheet() {
+        if (!isSheetConfigured() || !currentUser || !currentUser.email) {
+            setSheetStatusText('Sheet: Local Only');
+            return;
+        }
+        fetch(SHEET_API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ email: currentUser.email, finalData: finalData })
+        })
+        .then(function (res) { return res.json(); })
+        .then(function (json) {
+            if (json && json.ok) setSheetStatusText('Sheet: Synced');
+            else setSheetStatusText('Sheet: Sync Error');
+        })
+        .catch(function (err) {
+            console.error('Sheet sync error:', err);
+            setSheetStatusText('Sheet: Offline');
+        });
+    }
+
+    function fetchFinalDataFromSheet(userEmail) {
+        if (!isSheetConfigured() || !userEmail) {
+            setSheetStatusText('Sheet: URL Not Set');
+            return;
+        }
+        setSheetStatusText('Sheet: Loading...');
+        var url = SHEET_API_URL + '?email=' + encodeURIComponent(userEmail);
+        fetch(url)
+        .then(function (res) { return res.json(); })
+        .then(function (json) {
+            if (json && json.ok) {
+                if (json.found && Array.isArray(json.finalData)) {
+                    var normalized = normalizeFinalArray(json.finalData);
+                    if (normalized) {
+                        finalData = normalized;
+                        try {
+                            localStorage.setItem(STORAGE_KEY_FINAL, JSON.stringify(finalData));
+                        } catch (e) {}
+                        buildFinalTable();
+                    }
+                }
+                setSheetStatusText('Sheet: Synced');
+            } else {
+                setSheetStatusText('Sheet: Sync Error');
+            }
+        })
+        .catch(function (err) {
+            console.error('Fetch error:', err);
+            setSheetStatusText('Sheet: Offline');
+        });
+    }
+
+    function saveFinalData() {
+        try {
+            localStorage.setItem(STORAGE_KEY_FINAL, JSON.stringify(finalData));
+        } catch (err) {
+            console.error('Save error:', err);
+        }
+        scheduleSheetSync();
+    }
+
+    window.openResetModal = function () {
+        document.getElementById('reset-modal').classList.add('active');
+    };
+
+    window.closeResetModal = function () {
+        document.getElementById('reset-modal').classList.remove('active');
+    };
+
+    window.confirmResetFinalData = function () {
+        window.closeResetModal();
+        try { localStorage.removeItem(STORAGE_KEY_FINAL); } catch (err) {}
+        finalData = createEmptyFinalData();
+        isSortedByMerit = false;
+        var sortBtn = document.getElementById('sort-toggle-btn');
+        if (sortBtn) sortBtn.innerText = 'মেধাক্রম অনুযায়ী সাজান';
+        var searchInput = document.getElementById('final-search-input');
+        if (searchInput) searchInput.value = '';
+        buildFinalTable();
+        pushFinalDataToSheet();
+    };
+
+    function parseOrNull(raw) {
+        if (raw === '' || raw === null || raw === undefined) return null;
+        var n = parseFloat(raw);
+        return isNaN(n) ? null : n;
+    }
+
+    function ceilInt(val) {
+        if (val === null || val === undefined || isNaN(val)) return null;
+        return Math.ceil(Number(val));
+    }
+
+    function getGPAGrade(marks) {
+        if (marks === null || marks === undefined || isNaN(marks)) return '';
+        var m = Number(marks);
+        if (m >= 80) return 'A+';
+        if (m >= 70) return 'A';
+        if (m >= 60) return 'A-';
+        if (m >= 50) return 'B';
+        if (m >= 40) return 'C';
+        if (m >= 33) return 'D';
+        return 'F';
+    }
+
+    function buildSubjectEntryTable() {
+        var tbody = document.getElementById('subject-tbody');
+        tbody.innerHTML = '';
+        for (var i = 1; i <= TOTAL_ROWS; i++) {
+            var tr = document.createElement('tr');
+            tr.innerHTML =
+                '<td><input type="number" class="roll-input" value="' + i + '" min="1"></td>' +
+                '<td><input type="number" class="mark-input creative-input" placeholder="0" min="0" step="any" oninput="calcSubjectRowTotal(this)"></td>' +
+                '<td><input type="number" class="mark-input mcq-input" placeholder="0" min="0" step="any" oninput="calcSubjectRowTotal(this)"></td>' +
+                '<td><span class="total-pill">0</span></td>';
+            tbody.appendChild(tr);
+        }
+    }
+
+    function clearSubjectEntryTable() {
+        var rows = document.querySelectorAll('#subject-tbody tr');
+        rows.forEach(function (tr, idx) {
+            tr.querySelector('.roll-input').value = idx + 1;
+            tr.querySelector('.creative-input').value = '';
+            tr.querySelector('.mcq-input').value = '';
+            tr.querySelector('.total-pill').innerText = '0';
+        });
+    }
+
+    window.calcSubjectRowTotal = function (inputEl) {
+        var row = inputEl.closest('tr');
+        var c = parseFloat(row.querySelector('.creative-input').value) || 0;
+        var m = parseFloat(row.querySelector('.mcq-input').value) || 0;
+        var sum = c + m;
+        row.querySelector('.total-pill').innerText = (sum % 1 === 0) ? String(sum) : String(parseFloat(sum.toFixed(2)));
+    };
+
+    function escapeAttr(str) {
+        return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;');
+    }
+
+    function escapeCSVCell(val) {
+        var str = (val === null || val === undefined) ? '' : String(val);
+        if (/[",\r\n]/.test(str)) {
+            return '"' + str.replace(/"/g, '""') + '"';
+        }
+        return str;
+    }
+
+    function getTermSubjectComputed(studentTermObj, sub) {
+        var d = (studentTermObj && studentTermObj[sub.key]) ? studentTermObj[sub.key] : {};
+        if (sub.type === 't') {
+            var t = parseOrNull(d.t);
+            return { t: t, hasAny: t !== null };
+        }
+        if (sub.type === 'cmpt') {
+            var c = parseOrNull(d.c);
+            var m = parseOrNull(d.m);
+            var p = parseOrNull(d.p);
+            var hasAny = c !== null || m !== null || p !== null;
+            var total = hasAny ? ((c || 0) + (m || 0) + (p || 0)) : null;
+            return { c: c, m: m, p: p, t: total, hasAny: hasAny };
+        }
+        var c2 = parseOrNull(d.c);
+        var m2 = parseOrNull(d.m);
+        var hasAny2 = c2 !== null || m2 !== null;
+        var total2 = hasAny2 ? ((c2 || 0) + (m2 || 0)) : null;
+        return { c: c2, m: m2, t: total2, hasAny: hasAny2 };
+    }
+
+    function avgRaw(a, b) {
+        if (a !== null && b !== null) return (a + b) / 2;
+        if (a !== null) return a;
+        if (b !== null) return b;
+        return null;
+    }
+
+    function fmtDisplayNum(n) {
+        if (n === null || n === undefined || isNaN(n)) return '';
+        return (n % 1 === 0) ? String(n) : String(parseFloat(n.toFixed(2)));
+    }
+
+    function sumNullable(a, b) {
+        if (a === null && b === null) return null;
+        return (a || 0) + (b || 0);
+    }
+
+    function getBanglaTermTotals(studentTermObj) {
+        var b1 = getTermSubjectComputed(studentTermObj, { key: 'bangla1', type: 'cmt' });
+        var b2 = getTermSubjectComputed(studentTermObj, { key: 'bangla2', type: 'cmt' });
+        var w1 = (b1.c !== undefined) ? b1.c : null;
+        var w2 = (b2.c !== undefined) ? b2.c : null;
+        var m1 = (b1.m !== undefined) ? b1.m : null;
+        var m2 = (b2.m !== undefined) ? b2.m : null;
+
+        var writtenSum = sumNullable(w1, w2);
+        var mcqSum = sumNullable(m1, m2);
+        var totalSum = sumNullable(b1.t, b2.t);
+        return {
+            written: writtenSum !== null ? fmtDisplayNum(writtenSum) : '',
+            mcq: mcqSum !== null ? fmtDisplayNum(mcqSum) : '',
+            total: totalSum !== null ? fmtDisplayNum(totalSum) : ''
+        };
+    }
+
+    function getBanglaAvgTotals(student) {
+        var b1Mid = getTermSubjectComputed(student.mid, { key: 'bangla1', type: 'cmt' });
+        var b1Fin = getTermSubjectComputed(student.final, { key: 'bangla1', type: 'cmt' });
+        var b2Mid = getTermSubjectComputed(student.mid, { key: 'bangla2', type: 'cmt' });
+        var b2Fin = getTermSubjectComputed(student.final, { key: 'bangla2', type: 'cmt' });
+
+        var b1AvgW = ceilInt(avgRaw(b1Mid.c !== undefined ? b1Mid.c : null, b1Fin.c !== undefined ? b1Fin.c : null));
+        var b2AvgW = ceilInt(avgRaw(b2Mid.c !== undefined ? b2Mid.c : null, b2Fin.c !== undefined ? b2Fin.c : null));
+        var writtenTotal = sumNullable(b1AvgW, b2AvgW);
+
+        var b1AvgM = ceilInt(avgRaw(b1Mid.m !== undefined ? b1Mid.m : null, b1Fin.m !== undefined ? b1Fin.m : null));
+        var b2AvgM = ceilInt(avgRaw(b2Mid.m !== undefined ? b2Mid.m : null, b2Fin.m !== undefined ? b2Fin.m : null));
+        var mcqTotal = sumNullable(b1AvgM, b2AvgM);
+
+        var b1AvgT = ceilInt(avgRaw(b1Mid.t, b1Fin.t));
+        var b2AvgT = ceilInt(avgRaw(b2Mid.t, b2Fin.t));
+        var banglaTotal = sumNullable(b1AvgT, b2AvgT);
+
+        return {
+            writtenTotal: writtenTotal,
+            writtenGrade: writtenTotal !== null ? getGPAGrade(writtenTotal) : '',
+            mcqTotal: mcqTotal,
+            mcqGrade: mcqTotal !== null ? getGPAGrade(mcqTotal) : '',
+            banglaTotal: banglaTotal,
+            banglaGrade: banglaTotal !== null ? getGPAGrade(banglaTotal) : ''
+        };
+    }
+
+    function getEnglishTermSum(studentTermObj) {
+        var v1 = parseOrNull((studentTermObj.eng1 || {}).t);
+        var v2 = parseOrNull((studentTermObj.eng2 || {}).t);
+        if (v1 === null && v2 === null) return '';
+        return fmtDisplayNum((v1 || 0) + (v2 || 0));
+    }
+
+    function getEnglishAvgSum(student) {
+        var midE1 = parseOrNull((student.mid.eng1 || {}).t);
+        var finE1 = parseOrNull((student.final.eng1 || {}).t);
+        var avgE1 = ceilInt(avgRaw(midE1, finE1));
+
+        var midE2 = parseOrNull((student.mid.eng2 || {}).t);
+        var finE2 = parseOrNull((student.final.eng2 || {}).t);
+        var avgE2 = ceilInt(avgRaw(midE2, finE2));
+
+        var engTotal = sumNullable(avgE1, avgE2);
+        return {
+            engTotal: engTotal,
+            engGrade: engTotal !== null ? getGPAGrade(engTotal) : ''
+        };
+    }
+
+    function computeStatsForAllStudents() {
+        var statsList = finalData.map(function (student, idx) {
+            var grandTotal = 0;
+            var hasMarks = false;
+            SUBJECTS.forEach(function (sub) {
+                var midComp = getTermSubjectComputed(student.mid, sub);
+                var finComp = getTermSubjectComputed(student.final, sub);
+                var subAvgT = ceilInt(avgRaw(midComp.t, finComp.t));
+                if (subAvgT !== null) {
+                    grandTotal += subAvgT;
+                    hasMarks = true;
+                }
+            });
+            return { idx: idx, rollNo: student.rollNo, grandTotal: hasMarks ? grandTotal : 0, hasMarks: hasMarks, merit: null };
+        });
+
+        var ranked = statsList.filter(function (s) { return s.hasMarks; })
+            .sort(function (a, b) { return b.grandTotal - a.grandTotal; });
+
+        var currentRank = 0;
+        var prevTotal = null;
+        ranked.forEach(function (item, i) {
+            if (item.grandTotal !== prevTotal) {
+                currentRank = i + 1;
+                prevTotal = item.grandTotal;
+            }
+            item.merit = currentRank;
+        });
+        return statsList;
+    }
+
+    /* প্রতিটি শিক্ষার্থীর আলাদা মার্কশিট ও প্রিন্ট */
+    window.openStudentMarksheet = function (rollNo) {
+        var student = finalData.find(function (s) { return s.rollNo === rollNo; });
+        if (!student) return;
+
+        var statsList = computeStatsForAllStudents();
+        var stat = statsList.find(function (s) { return s.rollNo === rollNo; }) || { grandTotal: 0, merit: null };
+        var studentName = student.name ? escapeAttr(student.name) : '(নাম দেওয়া হয়নি)';
+
+        var rowsHtml = '';
+        SUBJECTS.forEach(function (sub) {
+            var midComp = getTermSubjectComputed(student.mid, sub);
+            var finComp = getTermSubjectComputed(student.final, sub);
+            var avgW = ceilInt(avgRaw(midComp.c !== undefined ? midComp.c : null, finComp.c !== undefined ? finComp.c : null));
+            var avgM = ceilInt(avgRaw(midComp.m !== undefined ? midComp.m : null, finComp.m !== undefined ? finComp.m : null));
+            var avgP = ceilInt(avgRaw(midComp.p !== undefined ? midComp.p : null, finComp.p !== undefined ? finComp.p : null));
+            var avgT = ceilInt(avgRaw(midComp.t, finComp.t));
+            var grade = avgT !== null ? getGPAGrade(avgT) : '-';
+
+            var midStr = (midComp.t !== null) ? fmtDisplayNum(midComp.t) : '-';
+            var finStr = (finComp.t !== null) ? fmtDisplayNum(finComp.t) : '-';
+            var avgWStr = (sub.type === 't' || avgW === null) ? '-' : avgW;
+            var avgMStr = (sub.type === 't' || avgM === null) ? '-' : avgM;
+            var avgPStr = (sub.type !== 'cmpt' || avgP === null) ? '-' : avgP;
+            var avgTStr = (avgT !== null) ? avgT : '-';
+
+            rowsHtml +=
+                '<tr>' +
+                '<td class="ms-sub-name">' + sub.label + '</td>' +
+                '<td>' + midStr + '</td>' +
+                '<td>' + finStr + '</td>' +
+                '<td>' + avgWStr + '</td>' +
+                '<td>' + avgMStr + '</td>' +
+                '<td>' + avgPStr + '</td>' +
+                '<td><strong>' + avgTStr + '</strong></td>' +
+                '<td><strong>' + grade + '</strong></td>' +
+                '</tr>';
+
+            if (sub.key === 'bangla2') {
+                var bAvg = getBanglaAvgTotals(student);
+                rowsHtml +=
+                    '<tr class="ms-summary-row">' +
+                    '<td class="ms-sub-name">Bangla Total (1st + 2nd)</td>' +
+                    '<td>-</td><td>-</td>' +
+                    '<td>' + (bAvg.writtenTotal !== null ? bAvg.writtenTotal : '-') + '</td>' +
+                    '<td>' + (bAvg.mcqTotal !== null ? bAvg.mcqTotal : '-') + '</td>' +
+                    '<td>-</td>' +
+                    '<td>' + (bAvg.banglaTotal !== null ? bAvg.banglaTotal : '-') + '</td>' +
+                    '<td>' + (bAvg.banglaGrade || '-') + '</td>' +
+                    '</tr>';
+            }
+            if (sub.key === 'eng2') {
+                var eAvg = getEnglishAvgSum(student);
+                rowsHtml +=
+                    '<tr class="ms-summary-row">' +
+                    '<td class="ms-sub-name">English Total (1st + 2nd)</td>' +
+                    '<td>-</td><td>-</td><td>-</td><td>-</td><td>-</td>' +
+                    '<td>' + (eAvg.engTotal !== null ? eAvg.engTotal : '-') + '</td>' +
+                    '<td>' + (eAvg.engGrade || '-') + '</td>' +
+                    '</tr>';
+            }
+        });
+
+        var html =
+            '<div class="ms-paper">' +
+            '<div class="ms-header">' +
+            '<h2>শিক্ষার্থীর ব্যক্তিগত মার্কশিট</h2>' +
+            '<p>Mid Term, Final Term ও Average ফলাফল বিবরণী</p>' +
+            '</div>' +
+            '<div class="ms-info-grid">' +
+            '<div><strong>Roll No:</strong> ' + student.rollNo + '</div>' +
+            '<div><strong>Name:</strong> ' + studentName + '</div>' +
+            '<div><strong>Merit Position:</strong> ' + (stat.merit !== null ? stat.merit : '-') + '</div>' +
+            '</div>' +
+            '<table class="ms-table">' +
+            '<thead><tr>' +
+            '<th>Subject</th><th>Mid Total</th><th>Final Total</th>' +
+            '<th>Avg Written</th><th>Avg MCQ</th><th>Avg Practical</th>' +
+            '<th>Avg Total</th><th>GPA</th>' +
+            '</tr></thead>' +
+            '<tbody>' + rowsHtml + '</tbody>' +
+            '</table>' +
+            '<div class="ms-footer-box">' +
+            '<span>সর্বমোট নম্বর (Grand Total): ' + stat.grandTotal + '</span>' +
+            '<span>মেধাক্রম (Merit): ' + (stat.merit !== null ? stat.merit : '-') + '</span>' +
+            '</div>' +
+            '<div class="ms-sign-row">' +
+            '<div class="ms-sign-line">শ্রেণি শিক্ষকের স্বাক্ষর</div>' +
+            '<div class="ms-sign-line">অভিভাবকের স্বাক্ষর</div>' +
+            '<div class="ms-sign-line">প্রধান শিক্ষকের স্বাক্ষর</div>' +
+            '</div>' +
+            '</div>';
+
+        document.getElementById('student-marksheet-content').innerHTML = html;
+        document.getElementById('student-marksheet-modal').classList.add('active');
+    };
+
+    window.closeStudentMarksheet = function () {
+        document.getElementById('student-marksheet-modal').classList.remove('active');
+    };
+
+    window.printStudentMarksheet = function () {
+        window.print();
+    };
+
+    window.downloadFinalCSV = function () {
+        var statsList = computeStatsForAllStudents();
+        var statMap = {};
+        statsList.forEach(function (s) { statMap[s.rollNo] = s; });
+
+        var headers = ['Roll no', 'Name'];
+        SUBJECTS.forEach(function (sub) {
+            if (sub.type === 'cmt') {
+                headers.push(sub.label + ' Avg Creative', sub.label + ' Avg MCQ', sub.label + ' Avg Total', sub.label + ' GPA');
+            } else if (sub.type === 't') {
+                headers.push(sub.label + ' Avg Total', sub.label + ' GPA');
+            } else if (sub.type === 'cmpt') {
+                headers.push(sub.label + ' Avg Creative', sub.label + ' Avg MCQ', sub.label + ' Avg Practical', sub.label + ' Avg Total', sub.label + ' GPA');
+            }
+            if (sub.key === 'bangla2') {
+                headers.push('Bangla Written Total', 'Bangla Written Total GPA', 'Bangla MCQ Total', 'Bangla MCQ Total GPA', 'Bangla Total', 'Bangla Total GPA');
+            }
+            if (sub.key === 'eng2') {
+                headers.push('English 1st+2nd Total', 'English 1st+2nd GPA');
+            }
+        });
+        headers.push('Total Marks', 'Merit');
+
+        var csvLines = [headers.map(escapeCSVCell).join(',')];
+        for (var r = 0; r < TOTAL_ROWS; r++) {
+            var student = finalData[r];
+            var stat = statMap[student.rollNo] || { grandTotal: 0, merit: null };
+            var rowVals = [student.rollNo, student.name || ''];
+
+            SUBJECTS.forEach(function (sub) {
+                var midComp = getTermSubjectComputed(student.mid, sub);
+                var finComp = getTermSubjectComputed(student.final, sub);
+                var subAvgTotal = ceilInt(avgRaw(midComp.t, finComp.t));
+                var subGrade = subAvgTotal !== null ? getGPAGrade(subAvgTotal) : '';
+
+                if (sub.type === 'cmt') {
+                    var cAvg = ceilInt(avgRaw(midComp.c !== undefined ? midComp.c : null, finComp.c !== undefined ? finComp.c : null));
+                    var mAvg = ceilInt(avgRaw(midComp.m !== undefined ? midComp.m : null, finComp.m !== undefined ? finComp.m : null));
+                    rowVals.push(cAvg !== null ? cAvg : '', mAvg !== null ? mAvg : '', subAvgTotal !== null ? subAvgTotal : '', subGrade);
+                } else if (sub.type === 't') {
+                    rowVals.push(subAvgTotal !== null ? subAvgTotal : '', subGrade);
+                } else if (sub.type === 'cmpt') {
+                    var cA = ceilInt(avgRaw(midComp.c !== undefined ? midComp.c : null, finComp.c !== undefined ? finComp.c : null));
+                    var mA = ceilInt(avgRaw(midComp.m !== undefined ? midComp.m : null, finComp.m !== undefined ? finComp.m : null));
+                    var pA = ceilInt(avgRaw(midComp.p !== undefined ? midComp.p : null, finComp.p !== undefined ? finComp.p : null));
+                    rowVals.push(cA !== null ? cA : '', mA !== null ? mA : '', pA !== null ? pA : '', subAvgTotal !== null ? subAvgTotal : '', subGrade);
+                }
+
+                if (sub.key === 'bangla2') {
+                    var bAvg = getBanglaAvgTotals(student);
+                    rowVals.push(
+                        bAvg.writtenTotal !== null ? bAvg.writtenTotal : '', bAvg.writtenGrade,
+                        bAvg.mcqTotal !== null ? bAvg.mcqTotal : '', bAvg.mcqGrade,
+                        bAvg.banglaTotal !== null ? bAvg.banglaTotal : '', bAvg.banglaGrade
+                    );
+                }
+                if (sub.key === 'eng2') {
+                    var eAvg = getEnglishAvgSum(student);
+                    rowVals.push(eAvg.engTotal !== null ? eAvg.engTotal : '', eAvg.engGrade);
+                }
+            });
+
+            rowVals.push(stat.grandTotal, stat.merit !== null ? stat.merit : '');
+            csvLines.push(rowVals.map(escapeCSVCell).join(','));
+        }
+
+        var csvContent = '\uFEFF' + csvLines.join('\r\n');
+        var blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        var url = URL.createObjectURL(blob);
+        var link = document.createElement('a');
+        link.href = url;
+        link.download = 'final_result_sheet.csv';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+    };
+
+    window.toggleSortByMerit = function () {
+        isSortedByMerit = !isSortedByMerit;
+        var btn = document.getElementById('sort-toggle-btn');
+        if (isSortedByMerit) {
+            var stats = computeStatsForAllStudents();
+            var rankByRoll = {};
+            stats.forEach(function (s) { rankByRoll[s.rollNo] = s; });
+            finalData.sort(function (a, b) {
+                var sa = rankByRoll[a.rollNo];
+                var sb = rankByRoll[b.rollNo];
+                if (sa.hasMarks && sb.hasMarks) {
+                    if (sb.grandTotal !== sa.grandTotal) return sb.grandTotal - sa.grandTotal;
+                    return a.rollNo - b.rollNo;
+                }
+                if (sa.hasMarks) return -1;
+                if (sb.hasMarks) return 1;
+                return a.rollNo - b.rollNo;
+            });
+            btn.innerText = 'Roll অনুযায়ী সাজান';
+        } else {
+            finalData.sort(function (a, b) { return a.rollNo - b.rollNo; });
+            btn.innerText = 'মেধাক্রম অনুযায়ী সাজান';
+        }
+        saveFinalData();
+        buildFinalTable();
+    };
+
+    window.updateStudentNameByRoll = function (rollNo, val) {
+        var target = finalData.find(function (s) { return s.rollNo === rollNo; });
+        if (target) {
+            target.name = val;
+            saveFinalData();
+        }
+    };
+
+    window.filterFinalTable = function () {
+        var searchEl = document.getElementById('final-search-input');
+        var query = (searchEl ? searchEl.value : '').trim().toLowerCase();
+        var tbody = document.getElementById('final-tbody');
+        var rows = tbody.querySelectorAll('tr.student-data-row');
+
+        var existingNoMatch = tbody.querySelector('tr.no-match-row');
+        if (existingNoMatch) existingNoMatch.remove();
+
+        var visibleCount = 0;
+        rows.forEach(function (row) {
+            var rollText = (row.dataset.roll || '').toLowerCase();
+            var nameInput = row.querySelector('.final-name-input');
+            var nameText = (nameInput ? nameInput.value : (row.dataset.name || '')).toLowerCase();
+            var matches = !query || rollText.indexOf(query) !== -1 || nameText.indexOf(query) !== -1;
+            row.style.display = matches ? '' : 'none';
+            if (matches) visibleCount++;
+        });
+
+        if (visibleCount === 0) {
+            var colCount = document.querySelectorAll('#final-thead tr:nth-child(3) th').length || 10;
+            var emptyRow = document.createElement('tr');
+            emptyRow.className = 'no-match-row';
+            emptyRow.innerHTML = '<td colspan="' + colCount + '">"' + escapeAttr(searchEl.value.trim()) + '" এর সাথে মিলে এমন কোনো Roll no বা Name পাওয়া যায়নি।</td>';
+            tbody.appendChild(emptyRow);
+        }
+    };
+
+    function buildFinalTable() {
+        var thead = document.getElementById('final-thead');
+        var tbody = document.getElementById('final-tbody');
+
+        var h1 = '<tr><th rowspan="3" class="sticky-col-roll">Roll no</th><th rowspan="3" class="sticky-col-name">Name ও মার্কশিট</th>';
+        var h2 = '<tr>';
+        var h3 = '<tr>';
+
+        TERMS.forEach(function (term) {
+            var termColSpan = 0;
+            SUBJECTS.forEach(function (sub) {
+                if (sub.type === 'cmt') {
+                    if (term.key === 'avg') {
+                        termColSpan += 4;
+                        h2 += '<th colspan="4">' + sub.label + '</th>';
+                        h3 += '<th>Written</th><th>MCQ</th><th>Total</th><th>GPA</th>';
+                    } else {
+                        termColSpan += 3;
+                        h2 += '<th colspan="3">' + sub.label + '</th>';
+                        h3 += '<th>Written</th><th>MCQ</th><th>Total</th>';
+                    }
+                } else if (sub.type === 't') {
+                    if (term.key === 'avg') {
+                        termColSpan += 2;
+                        h2 += '<th colspan="2">' + sub.label + '</th>';
+                        h3 += '<th>Total</th><th>GPA</th>';
+                    } else {
+                        termColSpan += 1;
+                        h2 += '<th colspan="1">' + sub.label + '</th>';
+                        h3 += '<th>Total</th>';
+                    }
+                } else if (sub.type === 'cmpt') {
+                    if (term.key === 'avg') {
+                        termColSpan += 5;
+                        h2 += '<th colspan="5">' + sub.label + '</th>';
+                        h3 += '<th>Written</th><th>MCQ</th><th>Practical</th><th>Total</th><th>GPA</th>';
+                    } else {
+                        termColSpan += 4;
+                        h2 += '<th colspan="4">' + sub.label + '</th>';
+                        h3 += '<th>Written</th><th>MCQ</th><th>Practical</th><th>Total</th>';
+                    }
+                }
+                if (sub.key === 'bangla2') {
+                    if (term.key === 'avg') {
+                        termColSpan += 6;
+                        h2 += '<th colspan="2">Bangla Written Total</th><th colspan="2">Bangla MCQ Total</th><th colspan="2">Bangla Total</th>';
+                        h3 += '<th>Total</th><th>GPA</th><th>Total</th><th>GPA</th><th>Total</th><th>GPA</th>';
+                    } else {
+                        termColSpan += 3;
+                        h2 += '<th colspan="3">Bangla Summary</th>';
+                        h3 += '<th>Bangla Written Total</th><th>Bangla MCQ Total</th><th>Bangla Total</th>';
+                    }
+                }
+                if (sub.key === 'eng2') {
+                    if (term.key === 'avg') {
+                        termColSpan += 2;
+                        h2 += '<th colspan="2">English Total</th>';
+                        h3 += '<th>Total</th><th>GPA</th>';
+                    } else {
+                        termColSpan += 1;
+                        h2 += '<th colspan="1">English Total</th>';
+                        h3 += '<th>Total</th>';
+                    }
+                }
+            });
+            h1 += '<th colspan="' + termColSpan + '" class="' + term.cls + '">' + term.label + '</th>';
+        });
+
+        h1 += '<th colspan="2" rowspan="2" class="th-summary">Summary</th></tr>';
+        h2 += '</tr>';
+        h3 += '<th>Total Marks</th><th>Merit</th></tr>';
+        thead.innerHTML = h1 + h2 + h3;
+
+        var statsList = computeStatsForAllStudents();
+        var statMap = {};
+        statsList.forEach(function (s) { statMap[s.rollNo] = s; });
+
+        tbody.innerHTML = '';
+        for (var r = 0; r < TOTAL_ROWS; r++) {
+            var student = finalData[r];
+            var stat = statMap[student.rollNo] || { grandTotal: 0, merit: null };
+            var tr = document.createElement('tr');
+            tr.className = 'student-data-row';
+            tr.dataset.roll = String(student.rollNo);
+            tr.dataset.name = student.name || '';
+
+            var cells =
+                '<td class="sticky-col-roll"><strong>' + student.rollNo + '</strong></td>' +
+                '<td class="sticky-col-name"><div class="name-cell-flex">' +
+                '<input type="text" class="final-name-input" value="' + escapeAttr(student.name || '') + '" placeholder="শিক্ষার্থীর নাম" oninput="updateStudentNameByRoll(' + student.rollNo + ', this.value); this.closest(\'tr\').dataset.name = this.value;">' +
+                '<button type="button" class="print-row-btn" onclick="openStudentMarksheet(' + student.rollNo + ')">মার্কশিট</button>' +
+                '</div></td>';
+
+            ['mid', 'final'].forEach(function (termKey) {
+                var termObj = student[termKey] || {};
+                SUBJECTS.forEach(function (sub) {
+                    var comp = getTermSubjectComputed(termObj, sub);
+                    if (sub.type === 'cmt') {
+                        cells +=
+                            '<td><span class="readonly-val">' + fmtDisplayNum(comp.c) + '</span></td>' +
+                            '<td><span class="readonly-val">' + fmtDisplayNum(comp.m) + '</span></td>' +
+                            '<td class="total-sub-cell"><span class="readonly-val">' + fmtDisplayNum(comp.t) + '</span></td>';
+                    } else if (sub.type === 't') {
+                        cells += '<td class="total-sub-cell"><span class="readonly-val">' + fmtDisplayNum(comp.t) + '</span></td>';
+                    } else if (sub.type === 'cmpt') {
+                        cells +=
+                            '<td><span class="readonly-val">' + fmtDisplayNum(comp.c) + '</span></td>' +
+                            '<td><span class="readonly-val">' + fmtDisplayNum(comp.m) + '</span></td>' +
+                            '<td><span class="readonly-val">' + fmtDisplayNum(comp.p) + '</span></td>' +
+                            '<td class="total-sub-cell"><span class="readonly-val">' + fmtDisplayNum(comp.t) + '</span></td>';
+                    }
+                    if (sub.key === 'bangla2') {
+                        var bTerm = getBanglaTermTotals(termObj);
+                        cells +=
+                            '<td class="group-sum-cell"><span class="readonly-val">' + bTerm.written + '</span></td>' +
+                            '<td class="group-sum-cell"><span class="readonly-val">' + bTerm.mcq + '</span></td>' +
+                            '<td class="group-sum-cell"><span class="readonly-val">' + bTerm.total + '</span></td>';
+                    }
+                    if (sub.key === 'eng2') {
+                        cells += '<td class="group-sum-cell"><span class="readonly-val">' + getEnglishTermSum(termObj) + '</span></td>';
+                    }
+                });
+            });
+
+            SUBJECTS.forEach(function (sub) {
+                var midComp = getTermSubjectComputed(student.mid, sub);
+                var finComp = getTermSubjectComputed(student.final, sub);
+                var subAvgTotal = ceilInt(avgRaw(midComp.t, finComp.t));
+                var subGrade = subAvgTotal !== null ? getGPAGrade(subAvgTotal) : '';
+
+                if (sub.type === 'cmt') {
+                    var cAvg = ceilInt(avgRaw(midComp.c !== undefined ? midComp.c : null, finComp.c !== undefined ? finComp.c : null));
+                    var mAvg = ceilInt(avgRaw(midComp.m !== undefined ? midComp.m : null, finComp.m !== undefined ? finComp.m : null));
+                    cells +=
+                        '<td class="avg-val-cell"><span class="readonly-val">' + (cAvg !== null ? cAvg : '') + '</span></td>' +
+                        '<td class="avg-val-cell"><span class="readonly-val">' + (mAvg !== null ? mAvg : '') + '</span></td>' +
+                        '<td class="avg-val-cell"><span class="readonly-val">' + (subAvgTotal !== null ? subAvgTotal : '') + '</span></td>' +
+                        '<td class="grade-cell"><span class="readonly-val">' + subGrade + '</span></td>';
+                } else if (sub.type === 't') {
+                    cells +=
+                        '<td class="avg-val-cell"><span class="readonly-val">' + (subAvgTotal !== null ? subAvgTotal : '') + '</span></td>' +
+                        '<td class="grade-cell"><span class="readonly-val">' + subGrade + '</span></td>';
+                } else if (sub.type === 'cmpt') {
+                    var cA = ceilInt(avgRaw(midComp.c !== undefined ? midComp.c : null, finComp.c !== undefined ? finComp.c : null));
+                    var mA = ceilInt(avgRaw(midComp.m !== undefined ? midComp.m : null, finComp.m !== undefined ? finComp.m : null));
+                    var pA = ceilInt(avgRaw(midComp.p !== undefined ? midComp.p : null, finComp.p !== undefined ? finComp.p : null));
+                    cells +=
+                        '<td class="avg-val-cell"><span class="readonly-val">' + (cA !== null ? cA : '') + '</span></td>' +
+                        '<td class="avg-val-cell"><span class="readonly-val">' + (mA !== null ? mA : '') + '</span></td>' +
+                        '<td class="avg-val-cell"><span class="readonly-val">' + (pA !== null ? pA : '') + '</span></td>' +
+                        '<td class="avg-val-cell"><span class="readonly-val">' + (subAvgTotal !== null ? subAvgTotal : '') + '</span></td>' +
+                        '<td class="grade-cell"><span class="readonly-val">' + subGrade + '</span></td>';
+                }
+                if (sub.key === 'bangla2') {
+                    var bAvg = getBanglaAvgTotals(student);
+                    cells +=
+                        '<td class="group-avg-sum-cell"><span class="readonly-val">' + (bAvg.writtenTotal !== null ? bAvg.writtenTotal : '') + '</span></td>' +
+                        '<td class="grade-cell"><span class="readonly-val">' + bAvg.writtenGrade + '</span></td>' +
+                        '<td class="group-avg-sum-cell"><span class="readonly-val">' + (bAvg.mcqTotal !== null ? bAvg.mcqTotal : '') + '</span></td>' +
+                        '<td class="grade-cell"><span class="readonly-val">' + bAvg.mcqGrade + '</span></td>' +
+                        '<td class="group-avg-sum-cell"><span class="readonly-val">' + (bAvg.banglaTotal !== null ? bAvg.banglaTotal : '') + '</span></td>' +
+                        '<td class="grade-cell"><span class="readonly-val">' + bAvg.banglaGrade + '</span></td>';
+                }
+                if (sub.key === 'eng2') {
+                    var eAvg = getEnglishAvgSum(student);
+                    cells +=
+                        '<td class="group-avg-sum-cell"><span class="readonly-val">' + (eAvg.engTotal !== null ? eAvg.engTotal : '') + '</span></td>' +
+                        '<td class="grade-cell"><span class="readonly-val">' + eAvg.engGrade + '</span></td>';
+                }
+            });
+
+            cells +=
+                '<td class="grand-total-cell"><span class="readonly-val">' + stat.grandTotal + '</span></td>' +
+                '<td class="merit-cell"><span class="readonly-val">' + (stat.merit !== null ? stat.merit : '-') + '</span></td>';
+
+            tr.innerHTML = cells;
+            tbody.appendChild(tr);
+        }
+
+        window.filterFinalTable();
+    }
+
+    function matchSubject(inputName) {
+        var clean = inputName.trim().toLowerCase();
+        if (!clean) return null;
+        return SUBJECTS.find(function (s) {
+            return s.label.toLowerCase() === clean ||
+                s.key.toLowerCase() === clean ||
+                clean.indexOf(s.label.toLowerCase()) !== -1;
+        }) || null;
+    }
+
+    window.openConfirmModal = function () {
+        var matched = matchSubject(currentSubjectName);
+        var termLabel = currentTermKey === 'mid' ? 'Mid Term' : 'Final Term';
+        if (!matched) {
+            showMessage('subject-msg', '"' + currentSubjectName + '" নামটি তালিকাভুক্ত ৯টি বিষয়ের কোনোটির সাথে মিলছে না।', 'error');
+            return;
+        }
+        var filledCount = 0;
+        document.querySelectorAll('#subject-tbody tr').forEach(function (tr) {
+            var c = parseOrNull(tr.querySelector('.creative-input').value);
+            var m = parseOrNull(tr.querySelector('.mcq-input').value);
+            if (c !== null || m !== null) filledCount++;
+        });
+        document.getElementById('confirm-details').innerHTML =
+            'আপনি <strong>' + matched.label + '</strong> (' + termLabel + ') এর <strong>' + filledCount + '</strong> টি সারির নম্বর Final Result-এ পাঠাতে যাচ্ছেন।<br>আপনি কি নিশ্চিত?';
+        document.getElementById('confirm-modal').classList.add('active');
+    };
+
+    window.closeConfirmModal = function () {
+        document.getElementById('confirm-modal').classList.remove('active');
+    };
+
+    window.confirmSubmitToFinal = function () {
+        window.closeConfirmModal();
+        var matched = matchSubject(currentSubjectName);
+        if (!matched || !currentTermKey) return;
+
+        document.querySelectorAll('#subject-tbody tr').forEach(function (tr) {
+            var roll = parseInt(tr.querySelector('.roll-input').value, 10);
+            var cVal = parseOrNull(tr.querySelector('.creative-input').value);
+            var mVal = parseOrNull(tr.querySelector('.mcq-input').value);
+            if (!roll || roll < 1 || roll > TOTAL_ROWS) return;
+            if (cVal === null && mVal === null) return;
+
+            var targetStudent = finalData.find(function (s) { return s.rollNo === roll; });
+            if (!targetStudent) return;
+            if (!targetStudent[currentTermKey][matched.key]) {
+                targetStudent[currentTermKey][matched.key] = {};
+            }
+            if (matched.type === 't') {
+                targetStudent[currentTermKey][matched.key].t = (cVal || 0) + (mVal || 0);
+            } else {
+                if (cVal !== null) targetStudent[currentTermKey][matched.key].c = cVal;
+                if (mVal !== null) targetStudent[currentTermKey][matched.key].m = mVal;
+            }
+        });
+
+        saveFinalData();
+        buildFinalTable();
+        clearSubjectEntryTable();
+        window.openFinalTable('subject-interface');
+    };
+
+    function setCardMode(mode) {
+        var card = document.getElementById('main-card');
+        card.classList.remove('wide-container', 'final-container');
+        if (mode === 'subject') card.classList.add('wide-container');
+        if (mode === 'final') card.classList.add('final-container');
+    }
+
+    function hideAllScreens() {
+        ['auth-box', 'otp-box', 'dashboard', 'subject-interface', 'final-interface'].forEach(function (id) {
+            document.getElementById(id).classList.add('hidden');
+        });
+    }
+
+    window.togglePassword = function (inputId, toggleBtn) {
+        var input = document.getElementById(inputId);
+        if (input.type === 'password') {
+            input.type = 'text';
+            toggleBtn.innerText = 'Hide';
+        } else {
+            input.type = 'password';
+            toggleBtn.innerText = 'Show';
+        }
+    };
+
+    window.toggleMode = function () {
+        isLoginMode = !isLoginMode;
+        document.getElementById('msg').innerText = '';
+        var signupFields = document.getElementById('signup-fields');
+        var confirmPassGroup = document.getElementById('confirm-pass-group');
+
+        if (isLoginMode) {
+            document.getElementById('form-title').innerText = 'লগইন করুন';
+            document.getElementById('submit-btn').innerText = 'লগইন';
+            document.getElementById('toggle-prompt').innerText = 'একাউন্ট খোলা নেই?';
+            document.getElementById('toggle-link').innerText = 'সাইন আপ করুন';
+            signupFields.classList.add('hidden');
+            confirmPassGroup.classList.add('hidden');
+        } else {
+            document.getElementById('form-title').innerText = 'নতুন একাউন্ট খুলুন';
+            document.getElementById('submit-btn').innerText = 'সাইন আপ';
+            document.getElementById('toggle-prompt').innerText = 'আগে থেকেই একাউন্ট আছে?';
+            document.getElementById('toggle-link').innerText = 'লগইন করুন';
+            signupFields.classList.remove('hidden');
+            confirmPassGroup.classList.remove('hidden');
+        }
+    };
+
+    function showMessage(elementId, text, type) {
+        var el = document.getElementById(elementId);
+        el.className = 'message ' + type;
+        el.innerText = text;
+    }
+
+    function finishLoginSuccess(userObj, passwordVal) {
+        var fullUser = {
+            firstName: userObj.firstName || '',
+            lastName: userObj.lastName || '',
+            mobile: userObj.mobile || '',
+            email: userObj.email,
+            password: passwordVal
+        };
+        cacheUserLocally(fullUser);
+        showDashboard(fullUser);
+    }
+
+    window.handleAuth = function () {
+        var email = document.getElementById('email').value.trim();
+        var password = document.getElementById('password').value.trim();
+        var submitBtn = document.getElementById('submit-btn');
+        var localUsers = getLocalUsers();
+
+        if (isLoginMode) {
+            if (!email || !password) {
+                showMessage('msg', 'দয়া করে ইমেইল এবং পাসওয়ার্ড দিন।', 'error');
+                return;
+            }
+
+            if (!isSheetConfigured()) {
+                if (localUsers[email] && localUsers[email].password === password) {
+                    showDashboard(localUsers[email]);
+                } else {
+                    showMessage('msg', 'ইমেইল বা পাসওয়ার্ড ভুল হয়েছে, অথবা একাউন্ট খোলা নেই।', 'error');
+                }
+                return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.innerText = 'যাচাই করা হচ্ছে...';
+            showMessage('msg', 'Google Sheet থেকে একাউন্ট যাচাই করা হচ্ছে...', 'success');
+
+            var loginUrl = SHEET_API_URL +
+                '?action=login' +
+                '&email=' + encodeURIComponent(email) +
+                '&password=' + encodeURIComponent(password);
+
+            fetch(loginUrl)
+            .then(function (res) { return res.json(); })
+            .then(function (json) {
+                submitBtn.disabled = false;
+                submitBtn.innerText = 'লগইন';
+                if (json && json.ok && json.authenticated && json.user) {
+                    finishLoginSuccess(json.user, password);
+                } else if (json && json.ok && json.authenticated === false) {
+                    if (localUsers[email] && localUsers[email].password === password) {
+                        showDashboard(localUsers[email]);
+                    } else {
+                        showMessage('msg', json.error || 'ইমেইল বা পাসওয়ার্ড ভুল হয়েছে, অথবা একাউন্ট খোলা নেই।', 'error');
+                    }
+                } else {
+                    showMessage('msg', (json && json.error) ? json.error : 'লগইন যাচাই করতে সমস্যা হয়েছে।', 'error');
+                }
+            })
+            .catch(function () {
+                submitBtn.disabled = false;
+                submitBtn.innerText = 'লগইন';
+                if (localUsers[email] && localUsers[email].password === password) {
+                    showMessage('msg', 'অফলাইন মোডে লোকাল ডেটা দিয়ে লগইন করা হচ্ছে...', 'success');
+                    showDashboard(localUsers[email]);
+                } else {
+                    showMessage('msg', 'নেটওয়ার্ক বা Google Sheet সংযোগে সমস্যা হয়েছে।', 'error');
+                }
+            });
+        } else {
+            var firstName = document.getElementById('first-name').value.trim();
+            var lastName = document.getElementById('last-name').value.trim();
+            var mobile = document.getElementById('mobile').value.trim();
+            var confirmMobile = document.getElementById('confirm-mobile').value.trim();
+            var confirmPassword = document.getElementById('confirm-password').value.trim();
+
+            if (!firstName || !lastName || !mobile || !confirmMobile || !email || !password || !confirmPassword) {
+                showMessage('msg', 'সবগুলো ঘর পূরণ করা বাধ্যতামূলক।', 'error');
+                return;
+            }
+            if (mobile !== confirmMobile) {
+                showMessage('msg', 'মোবাইল নম্বর দুটি মিলছে না।', 'error');
+                return;
+            }
+            if (password !== confirmPassword) {
+                showMessage('msg', 'পাসওয়ার্ড দুটি মিলছে না।', 'error');
+                return;
+            }
+            if (localUsers[email]) {
+                showMessage('msg', 'এই ইমেইল দিয়ে আগেই একাউন্ট খোলা হয়েছে!', 'error');
+                return;
+            }
+
+            generatedOTP = String(Math.floor(1000 + Math.random() * 9000));
+            pendingUser = {
+                firstName: firstName,
+                lastName: lastName,
+                mobile: mobile,
+                email: email,
+                password: password
+            };
+
+            hideAllScreens();
+            setCardMode('auth');
+            document.getElementById('otp-box').classList.remove('hidden');
+            document.getElementById('otp-input').value = '';
+            document.getElementById('otp-msg').innerText = '';
+            document.getElementById('demo-otp-display').innerHTML =
+                '<strong>' + mobile + '</strong> নম্বরে ভেরিফিকেশন কোড পাঠানো হয়েছে।<br>(ডেমো কোড: <strong>' + generatedOTP + '</strong>)';
+        }
+    };
+
+    function completeSignupSuccess(userObj) {
+        cacheUserLocally(userObj);
+        showMessage('otp-msg', 'ভেরিফিকেশন সফল! একাউন্ট Google Sheet-এ সেভ হয়েছে।', 'success');
+        setTimeout(function () {
+            hideAllScreens();
+            setCardMode('auth');
+            document.getElementById('auth-box').classList.remove('hidden');
+            if (!isLoginMode) window.toggleMode();
+            showMessage('msg', 'এখন যেকোনো ডিভাইস থেকে আপনার ইমেইল ও পাসওয়ার্ড দিয়ে লগইন করুন।', 'success');
+            pendingUser = null;
+        }, 1100);
+    }
+
+    window.verifyOTP = function () {
+        var enteredOTP = document.getElementById('otp-input').value.trim();
+        var verifyBtn = document.getElementById('verify-otp-btn');
+
+        if (!pendingUser) return;
+        if (enteredOTP !== generatedOTP) {
+            showMessage('otp-msg', 'ভুল ভেরিফিকেশন কোড দিয়েছেন। আবার চেষ্টা করুন।', 'error');
+            return;
+        }
+
+        if (!isSheetConfigured()) {
+            completeSignupSuccess(pendingUser);
+            return;
+        }
+
+        verifyBtn.disabled = true;
+        verifyBtn.innerText = 'Sheet-এ সেভ হচ্ছে...';
+        showMessage('otp-msg', 'Google Sheet-এ একাউন্ট সংরক্ষণ করা হচ্ছে...', 'success');
+
+        fetch(SHEET_API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+                action: 'signup',
+                firstName: pendingUser.firstName,
+                lastName: pendingUser.lastName,
+                mobile: pendingUser.mobile,
+                email: pendingUser.email,
+                password: pendingUser.password
+            })
+        })
+        .then(function (res) { return res.json(); })
+        .then(function (json) {
+            verifyBtn.disabled = false;
+            verifyBtn.innerText = 'ভেরিফাই করুন';
+            if (json && json.ok) {
+                completeSignupSuccess(pendingUser);
+            } else {
+                showMessage('otp-msg', (json && json.error) ? json.error : 'Google Sheet-এ একাউন্ট সেভ করা যায়নি।', 'error');
+            }
+        })
+        .catch(function () {
+            verifyBtn.disabled = false;
+            verifyBtn.innerText = 'ভেরিফাই করুন';
+            completeSignupSuccess(pendingUser);
+        });
+    };
+
+    window.cancelOTP = function () {
+        hideAllScreens();
+        setCardMode('auth');
+        document.getElementById('auth-box').classList.remove('hidden');
+        pendingUser = null;
+    };
+
+    function showDashboard(user) {
+        currentUser = user;
+        hideAllScreens();
+        setCardMode('auth');
+        document.getElementById('dashboard').classList.remove('hidden');
+        document.getElementById('subject-input').value = '';
+        document.querySelectorAll('input[name="selectedTerm"]').forEach(function (r) { r.checked = false; });
+        document.getElementById('dash-msg').innerText = '';
+        document.getElementById('welcome-user').innerText =
+            'স্বাগতম ' + user.firstName + ' ' + user.lastName + '! (' + user.email + ')';
+        fetchFinalDataFromSheet(user.email);
+    }
+
+    window.goToMarksSheet = function () {
+        var sub = document.getElementById('subject-input').value.trim();
+        var checkedRadio = document.querySelector('input[name="selectedTerm"]:checked');
+        if (!sub) {
+            showMessage('dash-msg', 'দয়া করে Your subject-এর ঘরে সাবজেক্টের নাম লিখুন।', 'error');
+            return;
+        }
+        if (!checkedRadio) {
+            showMessage('dash-msg', 'দয়া করে Mid Term অথবা Final Term-এর যেকোনো একটি সিলেক্ট করুন।', 'error');
+            return;
+        }
+
+        currentSubjectName = sub;
+        currentTermKey = checkedRadio.value;
+        var termText = currentTermKey === 'mid' ? 'Mid Term' : 'Final Term';
+
+        clearSubjectEntryTable();
+        document.getElementById('subject-msg').innerText = '';
+        document.getElementById('active-subject-title').innerText = 'Your Subject: ' + currentSubjectName;
+        document.getElementById('active-term-badge').innerText = 'Term: ' + termText;
+
+        hideAllScreens();
+        setCardMode('subject');
+        document.getElementById('subject-interface').classList.remove('hidden');
+    };
+
+    window.backToDashboard = function () {
+        hideAllScreens();
+        setCardMode('auth');
+        document.getElementById('dashboard').classList.remove('hidden');
+    };
+
+    window.openFinalTable = function (fromScreen) {
+        previousScreen = fromScreen || 'dashboard';
+        buildFinalTable();
+        hideAllScreens();
+        setCardMode('final');
+        document.getElementById('final-interface').classList.remove('hidden');
+        if (currentUser && currentUser.email) {
+            fetchFinalDataFromSheet(currentUser.email);
+        }
+    };
+
+    window.backFromFinal = function () {
+        hideAllScreens();
+        if (previousScreen === 'subject') {
+            setCardMode('subject');
+            document.getElementById('subject-interface').classList.remove('hidden');
+        } else {
+            setCardMode('auth');
+            document.getElementById('dashboard').classList.remove('hidden');
+        }
+    };
+
+    window.logout = function () {
+        currentUser = null;
+        currentSubjectName = '';
+        currentTermKey = '';
+        hideAllScreens();
+        setCardMode('auth');
+        document.getElementById('email').value = '';
+        document.getElementById('password').value = '';
+        document.getElementById('msg').innerText = '';
+        document.getElementById('auth-box').classList.remove('hidden');
+    };
+
+    loadFinalData();
+    buildSubjectEntryTable();
+    buildFinalTable();
+</script>
+
+</body>
+</html>
